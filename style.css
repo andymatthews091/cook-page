@@ -1,0 +1,135 @@
+/* Plain CSS for Safari 16 and older browsers: no nesting, no :has, no layers. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: #1b1a18;
+  color: #f5efe6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#awake { position: fixed; width: 1px; height: 1px; opacity: 0.01; left: 0; bottom: 0; pointer-events: none; }
+.loading { padding: 40px 24px; font-size: 24px; }
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  padding-top: 24px;
+  padding-top: calc(24px + env(safe-area-inset-top));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+}
+h1 { font-size: 34px; line-height: 1.15; margin: 4px 0 12px; }
+h2 { font-size: 22px; margin: 28px 0 8px; color: #e8a76b; text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.muted { color: #b8ad9e; }
+.small { font-size: 17px; }
+
+.eyebrow { color: #e8a76b; font-size: 18px; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 8px; }
+.card {
+  background: #2a2724;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 16px 0;
+}
+.today-name { font-size: 40px; line-height: 1.12; font-weight: 700; margin: 6px 0 14px; }
+.prep {
+  background: #3a2a18;
+  border-left: 6px solid #e8a76b;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+button, .btn {
+  display: inline-block;
+  font: inherit;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px 20px;
+  margin: 6px 8px 6px 0;
+  background: #3b3733;
+  color: #f5efe6;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.btn-big {
+  display: block;
+  width: 100%;
+  margin: 18px 0 6px;
+  padding: 26px 20px;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  background: #c44a2b;
+  color: #fff;
+}
+.btn-ghost { background: transparent; border: 2px solid #4a4540; }
+
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li { padding: 10px 0; border-bottom: 1px solid #3a3632; }
+ul.dots { margin: 0; padding-left: 26px; }
+ul.dots li { margin: 6px 0; }
+.cols { overflow: hidden; }
+.col { float: left; width: 50%; padding-right: 16px; }
+@media (max-width: 640px) { .col { float: none; width: 100%; padding-right: 0; } }
+
+.recipe-link {
+  display: block;
+  color: #f5efe6;
+  text-decoration: none;
+  padding: 16px 4px;
+  border-bottom: 1px solid #3a3632;
+  font-size: 22px;
+}
+.recipe-link .muted { display: block; font-size: 16px; }
+
+/* Cook mode */
+.cook {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+  background: #121110;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+  padding: 16px 24px;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  -webkit-user-select: none; user-select: none;
+}
+.cook-top { overflow: hidden; font-size: 18px; color: #b8ad9e; }
+.cook-top .exit { float: right; margin: 0; padding: 10px 18px; }
+.cook-top .count { float: left; padding-top: 10px; }
+.cook-body {
+  -webkit-box-flex: 1; -webkit-flex: 1; flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 0;
+}
+.step-name { font-size: 44px; font-size: 6vmin; line-height: 1.1; font-weight: 800; margin: 8px 0 16px; color: #ffd9b0; }
+.step-text { font-size: 34px; font-size: 4.6vmin; line-height: 1.35; margin: 0 0 18px; }
+.facts { overflow: hidden; margin: 0 -6px; }
+.fact {
+  float: left;
+  width: 33.333%;
+  padding: 6px;
+}
+.fact-in { background: #2a2724; border-radius: 14px; padding: 14px; min-height: 100%; }
+.fact-label { font-size: 16px; text-transform: uppercase; letter-spacing: 0.06em; color: #e8a76b; }
+.fact-val { font-size: 28px; font-size: 3.6vmin; font-weight: 700; line-height: 1.2; }
+@media (max-width: 640px) { .fact { float: none; width: 100%; } }
+.cook-bottom { overflow: hidden; }
+.cook-bottom button { width: 48%; margin: 0; padding: 24px 10px; font-size: 30px; font-weight: 700; }
+.cook-bottom .next { float: right; background: #c44a2b; color: #fff; }
+.cook-bottom .back { float: left; }
+.hint { text-align: center; color: #7d746a; font-size: 15px; padding-top: 8px; }
+.awake-note { color: #7d746a; font-size: 15px; }
+
+@media (min-width: 1000px) {
+  .step-name { font-size: 56px; }
+  .step-text { font-size: 40px; }
+  .fact-val { font-size: 32px; }
+}
