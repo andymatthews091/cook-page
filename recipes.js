@@ -14,6 +14,8 @@
     time  - time for this step (one cook time per step)
     done  - how to tell it's done
 
+  serves: how many people the recipe as written feeds (buttons read
+  "Feeds 2, 4, 6, 8" from it).
   Servings: wrap every amount that grows with the batch in {braces},
   like {3 lb} sirloin or {2 cans} black beans. The servings button
   multiplies only those. Leave per-batch, per-pan and per-person
@@ -28,9 +30,41 @@ window.COOKBOOK = {
 
   recipes: [
     {
+      id: "paprika-chicken-lunches",
+      name: "Paprika chicken lunches with rice and green beans",
+      status: "Keeper",
+      serves: 2,
+      method: "Air fryer and stove",
+      batch: "Lunches for {2 adults}, Monday to Wednesday ({6} lunches). {3¼ lb} raw chicken breast.",
+      time: "Brine 30 to 60 min. Cook about 45 min across batches. Prep time: missing.",
+      ahead: [],
+      cues: [
+        "Start the brine first. It takes 30 to 60 min.",
+        "Start the rice while the chicken brines. It simmers 18 min, then rests 5.",
+        "Air fry the green beans right after the last batch of chicken."
+      ],
+      gear: ["Large bowl or container for the brine", "Pot with lid", "Meat mallet", "Paper towels", "Air fryer", "Instant read thermometer", "Lunch containers"],
+      ingredients: ["Boneless skinless chicken breast", "Kosher salt", "Olive oil", "Smoked paprika", "Garlic powder", "Onion powder", "Black pepper", "White rice", "Green beans"],
+      plates: [
+        { who: "Plate 1, each day", what: "8 oz chicken, 1 cup rice, 1 cup green beans" },
+        { who: "Plate 2, each day", what: "5 oz chicken, ¾ cup rice, 1 cup green beans" }
+      ],
+      notes: "Rated 4 (Dec 20). Don't skip the brine: it's what made it.",
+      steps: [
+        { name: "Brine the chicken", text: "Stir {½ cup} kosher salt into {8 cups} water in the large bowl. Add {3¼ lb} chicken breast and refrigerate.", temp: "Fridge", time: "30 to 60 min", done: "Brined at least 30 min" },
+        { name: "Cook the rice", text: "In the pot, bring {1¾ cups} white rice and {2¾ cups} water to a boil, then cover and cook on low. Rest 5 min off the heat with the lid on.", temp: "High to boil, then low", time: "18 min on low", done: "The water is gone" },
+        { name: "Pound and season the chicken", text: "Take the chicken out of the brine and pound it to ¾ inch thick. Pat dry, then coat with {2 tbsp} olive oil, {1 tbsp} smoked paprika, {2 tsp} garlic powder, {1 tsp} onion powder and {1 tsp} black pepper.", temp: "", time: "", done: "All ¾ inch thick and coated" },
+        { name: "Preheat the air fryer", text: "Set the air fryer to 380°F.", temp: "380°F", time: "5 min", done: "Air fryer says it's ready" },
+        { name: "Air fry the chicken in batches", text: "Lay the chicken in one layer and cook, flipping halfway. Rest each batch 5 min.", temp: "380°F", time: "12 to 16 min per batch", done: "Reads 160°F inside, then rests 5 min" },
+        { name: "Air fry the green beans", text: "Toss {2 lb} green beans with {1 tbsp} olive oil and {½ tsp} kosher salt. Air fry, shaking halfway.", temp: "380°F", time: "8 to 10 min", done: "Blistered" },
+        { name: "Portion the lunches", text: "Split into containers for Monday to Wednesday: plate 1 gets 8 oz chicken, 1 cup rice and 1 cup green beans; plate 2 gets 5 oz chicken, ¾ cup rice and 1 cup green beans.", temp: "", time: "", done: "Containers packed" }
+      ]
+    },
+    {
       id: "fajita-bowls-chuck",
       name: "Fajita bowls with chuck steak, peppers, onions and black beans",
       status: "Keeper",
+      serves: 4,
       method: "Stovetop, cast iron",
       batch: "Feeds {4} for dinner plus leftovers the next day ({8} servings). {4 lb} steak.",
       time: "Marinate at least 30 min ahead. Cook about 45 min. Prep time: missing.",
@@ -61,6 +95,7 @@ window.COOKBOOK = {
       id: "greek-chicken-sheet-pan",
       name: "Greek chicken thigh sheet pan with potatoes, zucchini and green beans",
       status: "Keeper",
+      serves: 4,
       method: "Oven",
       batch: "Feeds {4} for dinner plus leftovers the next day ({8} servings). {4 lb} raw chicken thighs on 2 pans.",
       time: "Cook about 1 hr. Prep time: missing.",
@@ -90,6 +125,7 @@ window.COOKBOOK = {
       id: "mojo-pork-black-beans",
       name: "Mojo pork tenderloin with Cuban black beans",
       status: "Keeper",
+      serves: 4,
       method: "Stove and air fryer",
       batch: "Feeds {4} for dinner plus leftovers the next day ({8} servings). {2 pork tenderloins}, about {2 to 3 lb} raw.",
       time: "Beans about 2.5 hrs (make ahead). Mojo about 30 min the night before, plus overnight marinating. Dinner about 30 min. Prep time: missing.",
@@ -131,8 +167,9 @@ window.COOKBOOK = {
       id: "lemon-garlic-air-fryer-chicken",
       name: "Lemon garlic air fryer chicken",
       status: "Keeper",
+      serves: 2,
       method: "Air fryer",
-      batch: "Lunches for {2 adults}, Monday to Wednesday. {3.5 lb} raw chicken breast.",
+      batch: "Lunches for {2 adults}, Monday to Wednesday ({6} lunches). {3.5 lb} raw chicken breast.",
       time: "Marinate 30 min to 12 hrs. Cook about 30 min across 2 or 3 batches. Prep time: missing.",
       ahead: ["Marinate at least 30 min, up to 12 hrs (step 2)."],
       cues: [
@@ -159,6 +196,7 @@ window.COOKBOOK = {
       id: "beef-and-broccoli",
       name: "Beef and broccoli",
       status: "Keeper",
+      serves: 4,
       method: "Stove",
       batch: "Feeds {4} for dinner plus leftovers the next day ({8} servings). {3 lb} raw sirloin.",
       time: "Cook about 30 min. Prep time: missing (add 15 min if you firm the beef in the freezer first).",
@@ -187,6 +225,7 @@ window.COOKBOOK = {
       id: "garlic-pork-tenderloin-potatoes",
       name: "Garlic pork tenderloin with potatoes and green beans",
       status: "Keeper",
+      serves: 4,
       method: "Oven",
       batch: "Feeds {4} for dinner plus leftovers the next day ({8} servings). {2 pork tenderloins}, about {3 lb} raw.",
       time: "Cook about 1 hr. Prep time: missing.",

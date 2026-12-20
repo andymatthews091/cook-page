@@ -100,10 +100,12 @@
     try { window.localStorage.setItem("cookScale", String(v)); } catch (e) {}
   }
 
-  function scaleLabel() {
-    for (var i = 0; i < SCALES.length; i++) { if (SCALES[i].v === scale) { return SCALES[i].label; } }
-    return "1x";
+  /* Buttons read as people fed: recipe.serves (default 4) times the scale. */
+  function feedsFor(r, v) {
+    var n = (r && r.serves ? r.serves : 4) * v;
+    return "Feeds " + (Math.round(n) === n ? String(n) : String(Math.round(n * 2) / 2));
   }
+  function scaleLabel(r) { return feedsFor(r, scale); }
 
   var GLYPH = { "¼": 0.25, "½": 0.5, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": 0.125 };
   var FRACS = [[0, ""], [0.125, "⅛"], [0.25, "¼"], [1 / 3, "⅓"], [0.375, "⅜"], [0.5, "½"],
@@ -177,14 +179,14 @@
     });
   }
 
-  function scaleRow(onChange) {
+  function scaleRow(onChange, r) {
     var row = el("div", { cls: "scales" });
     for (var i = 0; i < SCALES.length; i++) {
       (function (s) {
         row.appendChild(el("button", {
           type: "button",
           cls: "scale" + (s.v === scale ? " on" : ""),
-          text: s.label,
+          text: feedsFor(r, s.v),
           onclick: function () { setScale(s.v); onChange(); }
         }));
       })(SCALES[i]);
@@ -318,9 +320,9 @@
       var y = window.pageYOffset || 0;
       showBefore(r);
       window.scrollTo(0, y);
-    }));
+    }, r));
     wrap.appendChild(el("p", { cls: "small", text: sc(r.batch) }));
-    wrap.appendChild(el("p", { cls: "muted small", text: scale === 1 ? "1x is the recipe as written. Amounts in the steps change with this button." : scaleLabel() + " of the recipe as written. Plate sizes stay the same." }));
+    wrap.appendChild(el("p", { cls: "muted small", text: scale === 1 ? feedsFor(r, 1) + " is the recipe as written. Pick another number and every amount in the steps changes to match." : "Amounts now make enough to " + scaleLabel(r).toLowerCase().replace("feeds", "feed") + " (the recipe as written " + feedsFor(r, 1).toLowerCase() + "). Plate sizes stay the same." }));
 
     if (r.ahead && r.ahead.length) {
       wrap.appendChild(el("h2", { text: "Do ahead" }));
@@ -382,7 +384,7 @@
 
     var screen = el("div", { cls: "cook" }, [
       el("div", { cls: "cook-top" }, [
-        el("span", { cls: "count", text: "Step " + n + " of " + total + " · " + r.name + (scale === 1 ? "" : " · " + scaleLabel()) }),
+        el("span", { cls: "count", text: "Step " + n + " of " + total + " · " + r.name + " · " + scaleLabel(r) }),
         el("button", { cls: "exit", type: "button", text: "Exit", onclick: function (e) { e.stopPropagation(); go("#/r/" + r.id); } })
       ]),
       el("div", { cls: "cook-body" }, [
