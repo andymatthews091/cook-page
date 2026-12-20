@@ -137,7 +137,15 @@
       var t = todays[j];
       var r = findRecipe(t.recipe);
       if (t.prep) { wrap.appendChild(el("div", { cls: "prep" }, [el("strong", { text: "Prep due: " }), t.prep])); }
-      if (!r) { continue; }
+      if (!r) {
+        if (t.note) {
+          wrap.appendChild(el("div", { cls: "card" }, [
+            el("div", { cls: "eyebrow", text: t.meal }),
+            el("p", { text: t.note })
+          ]));
+        }
+        continue;
+      }
       if (t.prepOnly || t.meal === "Leftovers") {
         wrap.appendChild(el("div", { cls: "card" }, [
           el("div", { cls: "eyebrow", text: t.meal }),

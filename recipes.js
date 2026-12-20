@@ -15,45 +15,13 @@
     done  - how to tell it's done
 */
 window.COOKBOOK = {
-  updated: "2026-12-18",
+  updated: "2026-12-20",
 
-  /* Each day: date (YYYY-MM-DD), meal, recipe id, and optional prep note. */
-  week: [
-    { date: "2026-12-17", meal: "Leftovers", note: "Wednesday's leftovers", prep: "Tonight: marinate Friday's chicken thighs (step 1 of Chicken thigh burrito bowls)", recipe: "chicken-thigh-burrito-bowls", prepOnly: true },
-    { date: "2026-12-18", meal: "Dinner", recipe: "chicken-thigh-burrito-bowls" },
-    { date: "2026-12-19", meal: "Leftovers", note: "Friday's leftovers", recipe: "chicken-thigh-burrito-bowls" }
-  ],
+  /* Each day: date (YYYY-MM-DD), meal, recipe id, and optional prep note.
+     Only rated Keeper recipes (4 or 5) go on this page. */
+  week: [],
 
   recipes: [
-    {
-      id: "chicken-thigh-burrito-bowls",
-      name: "Chicken thigh burrito bowls",
-      status: "This week (not rated yet)",
-      method: "Stovetop, cast iron",
-      batch: "Feeds 4 for dinner plus leftovers the next day (8 servings). 4 lb raw chicken thighs.",
-      time: "Marinate at least 1 hr ahead (up to 1 day). Cook about 45 min. Prep time: missing.",
-      ahead: ["Marinate the thighs the night before, or at least 1 hr before cooking (step 1)."],
-      cues: [
-        "Start the rice first. It simmers 18 min.",
-        "Start the beans while the rice simmers.",
-        "Heat the cast iron once the beans are on. The thighs take 3 batches of about 12 min each."
-      ],
-      gear: ["Large bowl with cover", "12 inch cast iron skillet", "Medium pot with lid", "Small pot", "Cutting board", "Instant read thermometer", "Slotted spoon"],
-      ingredients: ["Boneless skinless chicken thighs", "Limes", "Olive oil", "Chili powder", "Ground cumin", "Garlic (minced)", "Kosher salt", "Black pepper", "White rice", "Frozen cooked black beans", "Canned black beans"],
-      plates: [
-        { who: "Each adult plate", what: "About 8 oz raw chicken (⅛ of the batch), ¼ cup dry rice, ⅛ of the beans" }
-      ],
-      notes: "Scaled amounts, the lime cut and the frozen bean reheat are estimates. Watch the done cue more than the clock.",
-      steps: [
-        { name: "Marinate the chicken", text: "In the large bowl, whisk ¼ cup fresh lime juice (about 2 limes), 5 tbsp olive oil, 2 tbsp chili powder, 1½ tbsp ground cumin, 1 tbsp minced garlic, 1 tbsp kosher salt and 2 tsp black pepper. Trim the large pieces of fat off 4 lb thighs, toss them in, cover and refrigerate.", temp: "Fridge", time: "1 hr up to 1 day", done: "Thighs are coated and chilled at least 1 hr" },
-        { name: "Cook the rice", text: "In the medium pot, bring 2 cups white rice and 4 cups water to a boil on high, then cover and simmer on low.", temp: "High to boil, then low", time: "18 min on low", done: "The water is gone" },
-        { name: "Warm the beans", text: "Put the frozen cooked beans (about 1 lb) in the small pot with 2 tbsp water, cover and warm, stirring and breaking them up. Then add 1 can black beans with its liquid and cook 5 min more.", temp: "Medium low", time: "10 to 15 min, then 5 min more", done: "Steaming all the way through" },
-        { name: "Sear the chicken thighs in batches", text: "Heat the cast iron with ½ tbsp oil, about 3 min. Lay in the thighs in one layer with space between them. Sear about 6 min until golden on the bottom, flip, and cook about 6 min more. Repeat with ½ tbsp oil per batch. Expect 3 batches.", temp: "Medium high", time: "About 6 min per side", done: "Thickest piece reads 165°F" },
-        { name: "Rest and chop the chicken", text: "Rest each batch on the cutting board, then chop into bite size pieces.", temp: "Off the heat", time: "5 min rest", done: "Chopped into bite size pieces" },
-        { name: "Build the bowls", text: "Rice in each bowl, then chicken and beans (lifted with a slotted spoon).", temp: "", time: "", done: "Bowls built" }
-      ]
-    },
-
     {
       id: "fajita-bowls-chuck",
       name: "Fajita bowls with chuck steak, peppers, onions and black beans",
