@@ -81,6 +81,117 @@
     return el("a", { cls: "btn btn-ghost", href: smsLink(r.name), text: "Suggest a change" });
   }
 
+  /* ---------- servings ---------- */
+
+  var SCALES = [
+    { v: 0.5, label: "½x" },
+    { v: 1, label: "1x" },
+    { v: 1.5, label: "1½x" },
+    { v: 2, label: "2x" }
+  ];
+  var scale = 1;
+  try {
+    var saved = parseFloat(window.localStorage.getItem("cookScale"));
+    for (var si = 0; si < SCALES.length; si++) { if (SCALES[si].v === saved) { scale = saved; } }
+  } catch (e) {}
+
+  function setScale(v) {
+    scale = v;
+    try { window.localStorage.setItem("cookScale", String(v)); } catch (e) {}
+  }
+
+  function scaleLabel() {
+    for (var i = 0; i < SCALES.length; i++) { if (SCALES[i].v === scale) { return SCALES[i].label; } }
+    return "1x";
+  }
+
+  var GLYPH = { "¼": 0.25, "½": 0.5, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": 0.125 };
+  var FRACS = [[0, ""], [0.125, "⅛"], [0.25, "¼"], [1 / 3, "⅓"], [0.375, "⅜"], [0.5, "½"],
+               [0.625, "⅝"], [2 / 3, "⅔"], [0.75, "¾"], [0.875, "⅞"], [1, ""]];
+  var PLURAL = { "cup": "cups", "clove": "cloves", "can": "cans", "lime": "limes", "lemon": "lemons",
+                 "onion": "onions", "bell pepper": "bell peppers", "tenderloin": "tenderloins",
+                 "orange": "oranges", "bay leaf": "bay leaves", "green onion": "green onions",
+                 "pork tenderloin": "pork tenderloins", "adult": "adults" };
+
+  function parseNum(t) {
+    var m = t.match(/^(\d+(?:\.\d+)?)?([¼½¾⅓⅔⅛])?$/);
+    if (!m || (!m[1] && !m[2])) { return null; }
+    return (m[1] ? parseFloat(m[1]) : 0) + (m[2] ? GLYPH[m[2]] : 0);
+  }
+
+  function fmt(n, step) {
+    if (step >= 1) { n = Math.max(1, Math.round(n)); return String(n); }
+    if (step === 0.5) { n = Math.max(0.5, Math.round(n * 2) / 2); }
+    var whole = Math.floor(n);
+    var rest = n - whole;
+    var best = FRACS[0];
+    for (var i = 1; i < FRACS.length; i++) {
+      if (Math.abs(FRACS[i][0] - rest) < Math.abs(best[0] - rest)) { best = FRACS[i]; }
+    }
+    if (best[0] === 1) { whole += 1; best = FRACS[0]; }
+    if (whole === 0 && !best[1]) { return FRACS[1][1]; }
+    return (whole ? String(whole) : "") + best[1];
+  }
+
+  function fixUnit(unit, n) {
+    var u = unit.replace(/^\s+/, "");
+    var lead = unit.substring(0, unit.length - u.length);
+    var k;
+    for (k in PLURAL) {
+      if (!PLURAL.hasOwnProperty(k)) { continue; }
+      if (u === k || u === PLURAL[k]) { return lead + (n > 1 ? PLURAL[k] : k); }
+    }
+    return unit;
+  }
+
+  function scaleAmount(inner) {
+    var m = inner.match(/^(\S+)(?: to (\S+))?(.*)$/);
+    if (!m) { return inner; }
+    var a = parseNum(m[1]);
+    var b = m[2] ? parseNum(m[2]) : null;
+    if (a === null || (m[2] && b === null)) { return inner; }
+    var unit = m[3];
+    var u = unit.replace(/^\s+/, "");
+    var step = 0.125;
+    if (/^(lb|oz)$/.test(u)) { step = 0.25; }
+    else if (/^cloves?$/.test(u) || u === "") { step = 1; }
+    else if (!/^(cups?|tbsp|tsp)$/.test(u)) { step = 0.5; }
+    var na = a * scale;
+    var nb = b !== null ? b * scale : null;
+    var big = nb !== null ? nb : na;
+    /* Small amounts read better in a smaller spoon. */
+    if (u === "tbsp" && big < 1) { na *= 3; if (nb !== null) { nb *= 3; } unit = " tsp"; }
+    else if (/^cups?$/.test(u) && big < 0.25) { na *= 16; if (nb !== null) { nb *= 16; } unit = " tbsp"; }
+    var out = fmt(na, step);
+    var top = na;
+    if (nb !== null) { top = nb; out += " to " + fmt(top, step); }
+    var shown = parseNum(out.split(" ")[out.split(" ").length - 1]);
+    return out + fixUnit(unit, shown === null ? top : shown);
+  }
+
+  /* Amounts wrapped in {braces} in recipes.js grow with the servings button. */
+  function sc(text) {
+    if (!text) { return text; }
+    return text.replace(/\{([^}]*)\}/g, function (all, inner) {
+      return scale === 1 ? inner : scaleAmount(inner);
+    });
+  }
+
+  function scaleRow(onChange) {
+    var row = el("div", { cls: "scales" });
+    for (var i = 0; i < SCALES.length; i++) {
+      (function (s) {
+        row.appendChild(el("button", {
+          type: "button",
+          cls: "scale" + (s.v === scale ? " on" : ""),
+          text: s.label,
+          onclick: function () { setScale(s.v); onChange(); }
+        }));
+      })(SCALES[i]);
+    }
+    return row;
+  }
+
   /* ---------- keep the screen awake ---------- */
 
   function requestLock() {
@@ -202,6 +313,15 @@
     wrap.appendChild(el("h1", { text: r.name }));
     wrap.appendChild(el("p", { cls: "muted", text: r.method + ". " + r.time }));
 
+    wrap.appendChild(el("h2", { text: "Servings" }));
+    wrap.appendChild(scaleRow(function () {
+      var y = window.pageYOffset || 0;
+      showBefore(r);
+      window.scrollTo(0, y);
+    }));
+    wrap.appendChild(el("p", { cls: "small", text: sc(r.batch) }));
+    wrap.appendChild(el("p", { cls: "muted small", text: scale === 1 ? "1x is the recipe as written. Amounts in the steps change with this button." : scaleLabel() + " of the recipe as written. Plate sizes stay the same." }));
+
     if (r.ahead && r.ahead.length) {
       wrap.appendChild(el("h2", { text: "Do ahead" }));
       wrap.appendChild(list(r.ahead));
@@ -225,7 +345,6 @@
         ul.appendChild(el("li", {}, [el("strong", { text: r.plates[i].who + ": " }), r.plates[i].what]));
       }
       wrap.appendChild(ul);
-      wrap.appendChild(el("p", { cls: "muted small", text: r.batch }));
     }
     if (r.notes) {
       wrap.appendChild(el("h2", { text: "Heads up" }));
@@ -263,12 +382,12 @@
 
     var screen = el("div", { cls: "cook" }, [
       el("div", { cls: "cook-top" }, [
-        el("span", { cls: "count", text: "Step " + n + " of " + total + " · " + r.name }),
+        el("span", { cls: "count", text: "Step " + n + " of " + total + " · " + r.name + (scale === 1 ? "" : " · " + scaleLabel()) }),
         el("button", { cls: "exit", type: "button", text: "Exit", onclick: function (e) { e.stopPropagation(); go("#/r/" + r.id); } })
       ]),
       el("div", { cls: "cook-body" }, [
         el("div", { cls: "step-name", text: s.name }),
-        el("p", { cls: "step-text", text: s.text }),
+        el("p", { cls: "step-text", text: sc(s.text) }),
         el("div", { cls: "facts" }, [fact("Heat", s.temp), fact("Time", s.time), fact("Done when", s.done)])
       ]),
       el("div", { cls: "cook-bottom" }, [

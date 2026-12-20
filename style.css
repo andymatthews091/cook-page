@@ -133,3 +133,7 @@ ul.dots li { margin: 6px 0; }
   .step-text { font-size: 40px; }
   .fact-val { font-size: 32px; }
 }
+
+.scales { overflow: hidden; margin: 4px 0 8px; }
+.scale { min-width: 84px; padding: 16px 18px; font-size: 24px; font-weight: 700; margin: 4px 10px 4px 0; }
+.scale.on { background: #c44a2b; color: #fff; }
